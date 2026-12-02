@@ -1,7 +1,7 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 export type BannerDecoration =
-    'none' | 'circles' | 'modules' | 'tools' | 'llms' | 'deployments';
+    'none' | 'circles' | 'modules' | 'tools' | 'llms' | 'deployments' | 'mcps';
 
 @Component({
     selector: 'app-ui-banner',

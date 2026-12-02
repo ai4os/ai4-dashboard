@@ -30,7 +30,6 @@ import { UiTableColumn } from '@app/shared/components/ui/ui-table/ui-table.compo
 import { UiBannerComponent } from '@app/shared/components/ui/ui-banner/ui-banner.component';
 import {
     deploymentActionsColumn,
-    deploymentContainerColumn,
     deploymentCreationTimeColumn,
     deploymentNameColumn,
     deploymentStatusColumn,

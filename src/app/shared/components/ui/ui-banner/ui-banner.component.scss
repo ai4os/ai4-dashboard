@@ -71,7 +71,8 @@
     &__modules,
     &__llms,
     &__tools,
-    &__deployments {
+    &__deployments,
+    &__mcps {
         position: absolute;
         inset: 0;
         pointer-events: none;
@@ -118,7 +119,8 @@
 
     &__modules-item,
     &__llm-node,
-    &__tool-item {
+    &__tool-item,
+    &__mcp-node {
         position: absolute;
         right: var(--anchor-right);
         bottom: var(--anchor-bottom);
@@ -329,6 +331,112 @@
         animation: deployBarFill 4s ease-in-out infinite;
         animation-delay: var(--fill-delay, 0s);
     }
+
+    /* =========================================
+       MCPS
+       ========================================= */
+    &__mcp-graph {
+        position: absolute;
+        right: var(--anchor-right);
+        bottom: var(--anchor-bottom);
+        width: 150px;
+        height: 76px;
+    }
+
+    &__mcp-node {
+        right: auto;
+        bottom: auto;
+        border-radius: 50%;
+        animation: mcpNodePulse 4s ease-in-out infinite;
+
+        &--hub {
+            left: 87px;
+            top: 21px;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-md, 10px);
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 12px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.85);
+                box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        &--1 {
+            left: 1px;
+            top: 5px;
+            width: 22px;
+            height: 22px;
+        }
+
+        &--2 {
+            left: 31px;
+            top: 55px;
+            width: 18px;
+            height: 18px;
+            animation-delay: 0.8s;
+        }
+
+        &--3 {
+            left: 134px;
+            top: -6px;
+            width: 16px;
+            height: 16px;
+            animation-delay: 1.6s;
+        }
+    }
+
+    /* Las líneas salen del centro del hub y apuntan a cada nodo */
+    &__mcp-link {
+        position: absolute;
+        left: 104px;
+        top: 38px;
+        width: var(--length);
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+        transform-origin: left center;
+        transform: rotate(var(--angle)) translateX(var(--offset));
+
+        /* Pulso que viaja del nodo al hub */
+        &::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 100%;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            animation: mcpTravel 3s ease-in-out infinite;
+            animation-delay: var(--travel-delay, 0s);
+        }
+
+        &--1 {
+            --length: 66px;
+            --angle: -166.5deg;
+            --offset: 18px;
+        }
+
+        &--2 {
+            --length: 42px;
+            --angle: 158deg;
+            --offset: 18px;
+            --travel-delay: 1s;
+        }
+
+        &--3 {
+            --length: 23px;
+            --angle: -43.5deg;
+            --offset: 21px;
+            --travel-delay: 2s;
+        }
+    }
 }
 
 @keyframes bannerFloat {
@@ -371,12 +479,43 @@
     }
 }
 
+@keyframes mcpNodePulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes mcpTravel {
+    0% {
+        left: 100%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    70% {
+        left: 0;
+        opacity: 1;
+    }
+    85%,
+    100% {
+        left: 0;
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .ui-banner__circle,
     .ui-banner__modules-item,
     .ui-banner__llm-node,
     .ui-banner__tool-item,
-    .ui-banner__deploy-bar-fill {
+    .ui-banner__deploy-bar-fill,
+    .ui-banner__mcp-node,
+    .ui-banner__mcp-link::after {
         animation: none;
     }
 }

@@ -123,6 +123,11 @@ export class SidenavComponent implements OnInit, AfterViewInit {
             url: '/catalog/llms',
             icon: 'forum',
         },
+        {
+            name: 'SIDENAV.MCPS',
+            url: '/catalog/mcps',
+            icon: 'hub',
+        },
     ];
 
     runtimeLinks: ProjectLink[] = [

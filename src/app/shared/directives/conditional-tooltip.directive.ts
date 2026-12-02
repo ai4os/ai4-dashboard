@@ -3,6 +3,7 @@ import {
     ElementRef,
     Input,
     HostListener,
+    booleanAttribute,
     inject,
 } from '@angular/core';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -22,20 +23,27 @@ export class ConditionalTooltipDirective {
         this.matTooltip.tooltipClass = value;
     }
 
-    elementRef = inject(ElementRef<HTMLElement>);
+    @Input({ transform: booleanAttribute }) tooltipFromContent = false;
+
+    elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
     matTooltip = inject(MatTooltip);
 
     @HostListener('mouseenter')
     onMouseEnter(): void {
         const element = this.elementRef.nativeElement;
 
-        const isOverflowing = element.scrollWidth > element.clientWidth;
+        if (this.tooltipFromContent) {
+            this.matTooltip.message = element.textContent?.trim() ?? '';
+        }
+
+        const isOverflowing =
+            element.scrollWidth > element.clientWidth + 1 ||
+            element.scrollHeight > element.clientHeight + 1;
+
+        this.matTooltip.disabled = !isOverflowing;
 
         if (isOverflowing) {
-            this.matTooltip.disabled = false;
             this.matTooltip.show();
-        } else {
-            this.matTooltip.disabled = true;
         }
     }
 }

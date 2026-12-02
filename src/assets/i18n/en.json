@@ -7,6 +7,7 @@
         "MODULES": "Modules",
         "TOOLS": "Tools",
         "LLMS": "LLMs",
+        "MCPS": "MCPs",
         "TASKS": "Tasks",
         "DEPLOYMENTS": "Deployments",
         "INFERENCE": "Inference",
@@ -46,6 +47,7 @@
         "DELETE": "Delete",
         "REVOKE": "Revoke",
         "CANCEL": "Cancel",
+        "RETRY": "Retry",
         "REMOVE": "Click to remove",
         "ADD": "Add",
         "CREATE": "Create",
@@ -184,7 +186,9 @@
             "CONTEXT": "Context",
             "LICENSE": "License",
             "STATUS": "Status",
-            "LINK": "Link to model",
+            "MCP-TYPE": "Type",
+            "LINK-MODEL": "Link to model",
+            "LINK-MCP": "Link to MCP",
             "ABOUT": "About",
             "CATEGORIES": "Platform Categories",
             "LIBRARIES": "Libraries",
@@ -290,6 +294,13 @@
             "PLATFORM-WIDE-DESC": "Platform-wide LLM served via AI4EOSC GenAI router.",
             "SELF-DEPLOYED-TAB": "Self-deployed",
             "MODEL-UNAVAILABLE": "This model is currently unavailable"
+        },
+        "MCPS": {
+            "TITLE": "MCPs",
+            "PLATFORM-WIDE-TAB": "Platform wide",
+            "SELF-DEPLOYED-TAB": "Self-deployed",
+            "SEARCH-MIN-LENGTH": "Search text must be at lest 3 characters",
+            "UNAVAILABLE": "This MCP is currently unavailable"
         },
         "GRADIO": {
             "INIT-STATUS": "Initializing the environment ... This might take some time",
@@ -589,7 +600,6 @@
             }
         }
     },
-
     "DEPLOYMENTS": {
         "HEADER": "Deployments",
         "MODULES": "Modules",
@@ -651,8 +661,6 @@
                 "SUBTITLE-SUFFIX-LAST-SECRET": " will be invalidated immediately. Any clients using it will lose access and this action cannot be undone. \nBe careful! Some tools need at least one secret to work."
             }
         },
-
-        "BULK-ACTIONS": "Bulk actions",
         "UUID": "UUID",
         "TAG-NAME": "Container tag name",
         "GPUS": "GPUs",
@@ -680,7 +688,7 @@
             "RESOURCES-ASSIGNED": "Resources",
             "ENDPOINTS": "Endpoints",
             "ENDPOINT-UNAVAILABLE": "This endpoint is currently unavailable",
-            "ALLOC-ERROR":"The platform cannot currently satisfy simultaneously all your requirements. Try relaxing them in order to facilitate deployment. This could mean not enforcing a particular datacenter, not enforcing a particular GPU model, lower your hardware requirements, etc.",
+            "ALLOC-ERROR": "The platform cannot currently satisfy simultaneously all your requirements. Try relaxing them in order to facilitate deployment. This could mean not enforcing a particular datacenter, not enforcing a particular GPU model, lower your hardware requirements, etc.",
             "RESOURCES": {
                 "CPU_NUM": "Number of CPUs",
                 "GPU_NUM": "Number of GPUs",

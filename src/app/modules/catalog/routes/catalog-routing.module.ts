@@ -28,6 +28,13 @@ const routes: Routes = [
                 (m) => m.LlmsRoutingModule
             ),
     },
+    {
+        path: 'mcps',
+        loadChildren: () =>
+            import('@app/modules/catalog/routes/mcps-routing.module').then(
+                (m) => m.McpsRoutingModule
+            ),
+    },
 ];
 
 @NgModule({

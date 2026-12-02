@@ -1,0 +1,129 @@
+:host {
+    display: flex;
+    height: 225px;
+    transition: transform 0.15s ease;
+}
+
+:host:not(:has(.ui-card--disabled)):hover {
+    transform: translateY(-2px);
+}
+
+:host:has(.ui-card--disabled):hover {
+    cursor: not-allowed !important;
+}
+
+::ng-deep .ui-card {
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    height: -webkit-fill-available;
+
+    background:
+        radial-gradient(
+            ellipse 60% 80% at 8% 15%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse 55% 70% at 92% 90%,
+            rgba(var(--color-hero-shadow-rgb), 0.08) 0%,
+            transparent 58%
+        ),
+        linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)),
+        var(--gradient-primary);
+}
+
+.mcp-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.mcp-card__title {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.mcp-card__logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    background-color: var(--color-surface-card);
+    padding: 4px;
+    border-radius: var(--radius-xs);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mcp-card__icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    background-color: var(--color-surface-card);
+    padding: 4px;
+    border-radius: var(--radius-xs);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.12);
+    color: var(--color-primary);
+}
+
+.mcp-card__body {
+    flex: 1;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    p {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 0;
+    }
+}
+
+.mcp-card__footer {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    gap: var(--space-sm);
+    align-items: center;
+    justify-content: flex-end;
+
+    ::ng-deep app-ui-chip {
+        cursor: default;
+        text-transform: capitalize;
+
+        &.status-healthy {
+            color: var(--success-green);
+
+            mat-icon {
+                color: var(--success-green);
+            }
+        }
+
+        &.status-unhealthy {
+            color: var(--neon-red);
+
+            mat-icon {
+                color: var(--neon-red);
+            }
+        }
+    }
+}

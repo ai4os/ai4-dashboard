@@ -31,7 +31,6 @@ import { UiLoaderComponent } from '@app/shared/components/ui/ui-loader/ui-loader
 import { FilterComponentComponent } from '../../filters/filter-component/filter-component.component';
 import { Ai4eoscModuleCardComponent } from '../../modules-cards/ai4eosc-module-card/ai4eosc-module-card.component';
 import { UiButtonComponent } from '@app/shared/components/ui/ui-button/ui-button.component';
-import { SelectOption } from '@app/shared/components/ui/ui-select/ui-select.component';
 
 type SortBy = 'name' | 'recent';
 

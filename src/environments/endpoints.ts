@@ -13,6 +13,10 @@ export const endpoints = {
     llmsSelfSummary: '/catalog/llms/self/detail',
     llmsPlatformSummary: '/catalog/llms/platform/detail',
 
+    // Catalog (MCPs)
+    mcpsSelfSummary: '/llm/mcp/self',
+    mcpsPlatformSummary: '/llm/mcp/platform',
+
     // Deployments (modules)
     deployments: '/deployments/modules',
 

@@ -62,11 +62,11 @@ export class LlmCardComponent implements OnInit {
     }
 
     get tooltipText(): string {
-        if (!this.isAuthorized) {
-            return 'CATALOG.COMMON.UNAUTHORIZED';
-        }
         if (!this.isHealthy) {
             return 'CATALOG.LLMS.MODEL-UNAVAILABLE';
+        }
+        if (!this.isAuthorized) {
+            return 'CATALOG.COMMON.UNAUTHORIZED';
         }
         return '';
     }
@@ -105,7 +105,7 @@ export class LlmCardComponent implements OnInit {
         if (this.type === 'platform-wide') {
             const baseUrl =
                 environment.name === 'prod'
-                    ? 'https://genai.cloud.ai4eosc.eu' // TODO: check if this url is ready when uploading to production
+                    ? 'https://genai.cloud.ai4eosc.eu'
                     : 'https://genai.dev.ai4eosc.eu';
 
             const url = `${baseUrl}/chat?model=${encodeURIComponent(this.llm.id)}`;
