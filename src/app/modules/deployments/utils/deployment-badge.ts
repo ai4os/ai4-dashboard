@@ -13,10 +13,12 @@ export function getDeploymentBadge(status: string) {
             statusBadge = status + '-orange';
             break;
         case 'running':
+        case 'healthy':
             statusBadge = status + '-brightgreen';
             break;
         case 'failed':
         case 'error':
+        case 'unhealthy':
             statusBadge = status + '-red';
             break;
         case 'dead':

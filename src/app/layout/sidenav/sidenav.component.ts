@@ -162,6 +162,13 @@ export class SidenavComponent implements OnInit, AfterViewInit {
             isRestricted: true,
             isDisabled: !this.isProjectMember,
         },
+        {
+            name: 'SIDENAV.GENAI',
+            url: '/tasks/genai',
+            icon: 'smart_toy',
+            isRestricted: true,
+            isDisabled: !this.isProjectMember,
+        },
     ];
 
     platformServicesLink: ProjectLink = {

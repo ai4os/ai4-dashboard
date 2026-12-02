@@ -13,6 +13,7 @@
         "INFERENCE": "Inference",
         "TRY-ME": "Try me",
         "BATCH": "Batch training",
+        "GENAI": "GenAI assets",
         "PLATFORM-SERVICES": "Platform Services",
         "SUPPORT": "Support",
         "EXPERIMENT-TRACKING": "Experiment tracking",

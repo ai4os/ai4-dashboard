@@ -32,7 +32,7 @@ describe('McpsService', () => {
         service.getPlatformMcpsSummary().subscribe((mcps) => (result = mcps));
 
         const request = httpMock.expectOne(
-            `${environment.api.base}${endpoints.mcpsPlatformSummary}`
+            `${environment.api.base}${endpoints.mcpsPlatform}`
         );
         request.flush([
             {
@@ -92,7 +92,7 @@ describe('McpsService', () => {
 
         httpMock
             .expectOne(
-                `${environment.api.base}${endpoints.mcpsSelfSummary}?limit=16&cursor=0`
+                `${environment.api.base}${endpoints.mcpsSelf}?limit=16&cursor=0`
             )
             .flush({ servers: [], metadata: { totalCount: 0 } });
     });
@@ -105,7 +105,7 @@ describe('McpsService', () => {
 
         httpMock
             .expectOne(
-                `${environment.api.base}${endpoints.mcpsSelfSummary}?limit=16&cursor=16&search=first`
+                `${environment.api.base}${endpoints.mcpsSelf}?limit=16&cursor=16&search=first`
             )
             .flush({
                 servers: [
@@ -145,7 +145,7 @@ describe('McpsService', () => {
         for (let attempt = 0; attempt <= 3; attempt++) {
             httpMock
                 .expectOne(
-                    `${environment.api.base}${endpoints.mcpsSelfSummary}?limit=16&cursor=0`
+                    `${environment.api.base}${endpoints.mcpsSelf}?limit=16&cursor=0`
                 )
                 .flush(
                     {},
@@ -167,7 +167,7 @@ describe('McpsService', () => {
 
         httpMock
             .expectOne(
-                `${environment.api.base}${endpoints.mcpsSelfSummary}?limit=16&cursor=0`
+                `${environment.api.base}${endpoints.mcpsSelf}?limit=16&cursor=0`
             )
             .flush(
                 {},
@@ -181,7 +181,7 @@ describe('McpsService', () => {
 
         httpMock
             .expectOne(
-                `${environment.api.base}${endpoints.mcpsSelfSummary}?limit=16&cursor=0`
+                `${environment.api.base}${endpoints.mcpsSelf}?limit=16&cursor=0`
             )
             .flush({ servers: [], metadata: { totalCount: 0 } });
 

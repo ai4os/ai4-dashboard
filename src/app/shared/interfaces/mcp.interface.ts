@@ -1,3 +1,5 @@
+import { ModuleHardwareConfiguration } from './module.interface';
+
 export type McpRegistryStatus = 'active' | 'deprecated' | 'deleted';
 
 export type McpType = 'platform-wide' | 'self-deployed';
@@ -14,6 +16,15 @@ export interface McpSummary {
     deployment_type: McpDeploymentType;
 }
 
+export interface McpDeployment {
+    id: string;
+    title: string;
+    description: string;
+    status: string;
+    mcp_name: string;
+    submit_time: string;
+}
+
 export interface McpRegistryResponse {
     servers: McpSummary[];
     metadata: {
@@ -24,4 +35,8 @@ export interface McpRegistryResponse {
 export interface McpRegistryPage {
     mcps: McpSummary[];
     total: number;
+}
+
+export interface McpConfiguration {
+    hardware: ModuleHardwareConfiguration;
 }

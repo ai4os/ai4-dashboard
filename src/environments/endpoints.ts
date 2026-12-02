@@ -14,8 +14,9 @@ export const endpoints = {
     llmsPlatformSummary: '/catalog/llms/platform/detail',
 
     // Catalog (MCPs)
-    mcpsSelfSummary: '/llm/mcp/self',
-    mcpsPlatformSummary: '/llm/mcp/platform',
+    mcpsPlatform: '/llm/mcp/platform',
+    mcpsSelf: '/llm/mcp/self',
+    mcpsUser: '/llm/mcp/user',
 
     // Deployments (modules)
     deployments: '/deployments/modules',
