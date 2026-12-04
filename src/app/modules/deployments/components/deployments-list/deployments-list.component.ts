@@ -225,37 +225,39 @@ export class DeploymentsListComponent implements OnInit, OnDestroy {
         ).subscribe((tools) => {
             const updatedToolsDataset: DeploymentTableRow[] = [];
             this.isToolsTableLoading = false;
-            tools.forEach((tool: Deployment) => {
-                const row: DeploymentTableRow = {
-                    uuid: tool.job_ID,
-                    name: tool.title,
-                    status: tool.status,
-                    containerName: tool.docker_image,
-                    gpus: '-',
-                    creationTime: formatDate(tool.submit_time),
-                    endpoints: tool.endpoints,
-                    mainEndpoint: tool.main_endpoint,
-                    datacenter: tool.datacenter,
-                    energy: tool.energy
-                        ? {
-                              power_w: (tool.energy as any).power_w,
-                              energy_wh: (tool.energy as any).energy_wh,
-                              carbon_g: (tool.energy as any).carbon_g,
-                              water_l: (tool.energy as any).water_l,
-                          }
-                        : null,
-                };
-                if (tool.error_msg) {
-                    row.error_msg = tool.error_msg;
-                }
-                if (
-                    tool.resources &&
-                    Object.keys(tool.resources).length !== 0
-                ) {
-                    row.gpus = tool.resources.gpu_num;
-                }
-                updatedToolsDataset.push(row);
-            });
+            tools
+                .filter((tool: Deployment) => tool.tool_name !== 'ai4os-llm')
+                .forEach((tool: Deployment) => {
+                    const row: DeploymentTableRow = {
+                        uuid: tool.job_ID,
+                        name: tool.title,
+                        status: tool.status,
+                        containerName: tool.docker_image,
+                        gpus: '-',
+                        creationTime: formatDate(tool.submit_time),
+                        endpoints: tool.endpoints,
+                        mainEndpoint: tool.main_endpoint,
+                        datacenter: tool.datacenter,
+                        energy: tool.energy
+                            ? {
+                                  power_w: (tool.energy as any).power_w,
+                                  energy_wh: (tool.energy as any).energy_wh,
+                                  carbon_g: (tool.energy as any).carbon_g,
+                                  water_l: (tool.energy as any).water_l,
+                              }
+                            : null,
+                    };
+                    if (tool.error_msg) {
+                        row.error_msg = tool.error_msg;
+                    }
+                    if (
+                        tool.resources &&
+                        Object.keys(tool.resources).length !== 0
+                    ) {
+                        row.gpus = tool.resources.gpu_num;
+                    }
+                    updatedToolsDataset.push(row);
+                });
             if (
                 JSON.stringify(this.toolsDataset) !==
                 JSON.stringify(updatedToolsDataset)

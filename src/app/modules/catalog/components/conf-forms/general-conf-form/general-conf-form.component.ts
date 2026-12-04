@@ -132,6 +132,9 @@ export class GeneralConfFormComponent implements OnInit {
                 .get('descriptionInput')
                 ?.setValue(defaultFormValues.desc?.value as string);
             this.generalConfFormGroup
+                .get('mcpIdInput')
+                ?.setValue(defaultFormValues.mcp_id?.value as string);
+            this.generalConfFormGroup
                 .get('co2EmissionsInput')
                 ?.setValue(defaultFormValues.co2?.value as boolean);
             this.generalConfFormGroup
@@ -199,6 +202,7 @@ export class GeneralConfFormComponent implements OnInit {
         dockerTagSelect: [''],
         federatedSecretInput: [{ value: '', disabled: true }],
         datacenterSelect: [''],
+        mcpIdInput: [''],
     });
 
     ngOnInit(): void {
@@ -241,6 +245,7 @@ export class GeneralConfFormComponent implements OnInit {
         | 'service'
         | 'jupyter_password'
         | 'datacenter'
+        | 'mcp_id'
     > {
         const v = this.generalConfFormGroup.getRawValue();
 
@@ -267,6 +272,7 @@ export class GeneralConfFormComponent implements OnInit {
             datacenter: this._showFields.datacenterSelect
                 ? (v.datacenterSelect ?? undefined)
                 : undefined,
+            mcp_id: v.mcpIdInput ?? undefined,
         };
     }
 }

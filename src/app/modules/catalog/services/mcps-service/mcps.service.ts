@@ -8,6 +8,8 @@ import { AppConfigService } from '@app/core/services/app-config/app-config.servi
 import { StatusReturn } from '@app/shared/interfaces/deployment.interface';
 import {
     McpDeployment,
+    McpConfiguration,
+    McpCreateResponse,
     McpRegistryPage,
     McpRegistryResponse,
     McpSummary,
@@ -24,6 +26,8 @@ const MCP_REGISTRY_MAX_RETRIES = 3;
 export class McpsService {
     private readonly http = inject(HttpClient);
     appConfigService = inject(AppConfigService);
+
+    readonly voParam = new HttpParams().set('vo', this.appConfigService.voName);
 
     /* PLATFORM MCPS (LITELLM PUBLIC MCPS) */
     getPlatformMcpsSummary(): Observable<McpSummary[]> {
@@ -63,6 +67,13 @@ export class McpsService {
         );
     }
 
+    getMcpConfiguration(): Observable<McpConfiguration> {
+        const url = `${base}${endpoints.mcpsConfig}`;
+        return this.http.get<McpConfiguration>(url, {
+            params: this.voParam,
+        });
+    }
+
     /* USER MCPS (LITELLM PRIVATE MCPS)  */
     getUserMcpsSummary(): Observable<McpDeployment[]> {
         const url = `${base}${endpoints.mcpsUser}`;
@@ -72,14 +83,19 @@ export class McpsService {
     deployUserMcp(
         type: string,
         mcpConf: TrainModuleRequest
-    ): Observable<StatusReturn> {
+    ): Observable<McpCreateResponse> {
         const url = `${base}${endpoints.mcpsUser}`;
         const params = new HttpParams()
             .set('vo', this.appConfigService.voName)
             .set('mcp_type', type);
-        return this.http.post<StatusReturn>(url, mcpConf, {
+        return this.http.post<McpCreateResponse>(url, mcpConf, {
             params: params,
         });
+    }
+
+    deleteUserMcp(mcpId: string): Observable<StatusReturn> {
+        const url = `${base}${endpoints.mcpsUserById.replace(':mcpId', mcpId)}`;
+        return this.http.delete<StatusReturn>(url, { params: this.voParam });
     }
 }
 

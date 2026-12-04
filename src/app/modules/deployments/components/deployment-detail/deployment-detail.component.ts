@@ -17,8 +17,11 @@ import {
     takeWhile,
     timer,
 } from 'rxjs';
-import { Location, KeyValue, UpperCasePipe, DatePipe } from '@angular/common';
-import { Deployment } from '@app/shared/interfaces/deployment.interface';
+import { KeyValue, UpperCasePipe, DatePipe } from '@angular/common';
+import {
+    Deployment,
+    ListCardItem,
+} from '@app/shared/interfaces/deployment.interface';
 import { DeploymentsService } from '../../services/deployments-service/deployments.service';
 import { getDeploymentBadge } from '../../utils/deployment-badge';
 import { MediaMatcher } from '@angular/cdk/layout';
@@ -49,11 +52,6 @@ import { PlatformStatusService } from '@app/shared/services/platform-status/plat
 import { StatusNotification } from '@app/shared/interfaces/platform-status.interface';
 import { DeploymentSecretsComponent } from '../deployment-secrets/deployment-secrets.component';
 import { StatsCardComponent } from '@app/modules/statistics/components/common/stats-card/stats-card.component';
-
-interface ListCardItem {
-    label: string;
-    value: string;
-}
 
 @Component({
     selector: 'app-deployment-detail',

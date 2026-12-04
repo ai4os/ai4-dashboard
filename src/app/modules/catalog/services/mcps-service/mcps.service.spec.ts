@@ -27,6 +27,39 @@ describe('McpsService', () => {
         expect(service).toBeTruthy();
     });
 
+    it('loads the user MCP configuration for the current VO', () => {
+        let result: unknown;
+        service
+            .getMcpConfiguration()
+            .subscribe((configuration) => (result = configuration));
+
+        httpMock
+            .expectOne(
+                `${environment.api.base}${endpoints.mcpsConfig}?vo=${service.appConfigService.voName}`
+            )
+            .flush({
+                general: {
+                    mcp_id: {
+                        name: 'MCP Registry ID',
+                        value: '',
+                        description: 'MCP ID',
+                    },
+                },
+                hardware: {},
+            });
+
+        expect(result).toEqual({
+            general: {
+                mcp_id: {
+                    name: 'MCP Registry ID',
+                    value: '',
+                    description: 'MCP ID',
+                },
+            },
+            hardware: {},
+        });
+    });
+
     it('maps accessible MCP deployments from the platform endpoint', () => {
         let result: unknown;
         service.getPlatformMcpsSummary().subscribe((mcps) => (result = mcps));
@@ -36,53 +69,91 @@ describe('McpsService', () => {
         );
         request.flush([
             {
+                id: 'litellm-test-mcp',
                 name: 'test-mcp',
+                title: 'Test MCP',
+                description: 'Platform MCP description',
                 version: '1.0.0',
-                deployment_type: 'self_deployed',
+                litellm: { status: 'healthy' },
+                source: {
+                    type: 'registry',
+                    id: 'com.example/test-mcp',
+                    status: 'active',
+                    url: null,
+                },
                 deployment: {
+                    type: 'self_deployed',
+                    id: 'job-123',
                     status: 'running',
                     healthy: true,
-                    endpoint: 'https://mcp.example',
                 },
-                registration: {
-                    description: 'Platform MCP description',
-                },
+                created_at: '2026-12-01T10:00:00Z',
             },
             {
+                id: 'litellm-remote-mcp',
                 name: 'remote-mcp',
-                deployment_type: 'remote',
-                registration: {
-                    description: 'Remote MCP description',
+                title: 'Remote MCP',
+                description: 'Remote MCP description',
+                version: null,
+                litellm: { status: 'reachable' },
+                source: {
+                    type: 'unknown',
+                    id: null,
+                    status: null,
+                    url: null,
                 },
-                deployment: null,
+                deployment: {
+                    type: 'remote',
+                    id: null,
+                    status: null,
+                    healthy: null,
+                },
+                created_at: null,
             },
         ]);
 
         expect(result).toEqual([
             {
+                id: 'litellm-test-mcp',
                 name: 'test-mcp',
+                title: 'Test MCP',
+                description: 'Platform MCP description',
                 version: '1.0.0',
-                deployment_type: 'self_deployed',
+                litellm: { status: 'healthy' },
+                source: {
+                    type: 'registry',
+                    id: 'com.example/test-mcp',
+                    status: 'active',
+                    url: null,
+                },
                 deployment: {
+                    type: 'self_deployed',
+                    id: 'job-123',
                     status: 'running',
                     healthy: true,
-                    endpoint: 'https://mcp.example',
                 },
-                description: 'Platform MCP description',
-                status: 'healthy',
-                registration: {
-                    description: 'Platform MCP description',
-                },
+                created_at: '2026-12-01T10:00:00Z',
             },
             {
+                id: 'litellm-remote-mcp',
                 name: 'remote-mcp',
-                deployment_type: 'remote',
-                registration: {
-                    description: 'Remote MCP description',
-                },
-                deployment: null,
+                title: 'Remote MCP',
                 description: 'Remote MCP description',
-                status: 'healthy',
+                version: null,
+                litellm: { status: 'reachable' },
+                source: {
+                    type: 'unknown',
+                    id: null,
+                    status: null,
+                    url: null,
+                },
+                deployment: {
+                    type: 'remote',
+                    id: null,
+                    status: null,
+                    healthy: null,
+                },
+                created_at: null,
             },
         ]);
     });
@@ -110,12 +181,25 @@ describe('McpsService', () => {
             .flush({
                 servers: [
                     {
-                        server: {
-                            name: 'first-mcp',
-                            title: 'First MCP Title',
-                            version: '1.0.0',
-                            description: 'First MCP',
+                        id: 'first-mcp',
+                        name: 'first-mcp',
+                        title: 'First MCP Title',
+                        version: '1.0.0',
+                        description: 'First MCP',
+                        litellm: { status: null },
+                        source: {
+                            type: 'registry',
+                            id: 'first-mcp',
+                            status: 'active',
+                            url: null,
                         },
+                        deployment: {
+                            type: 'self_deployed',
+                            id: null,
+                            status: null,
+                            healthy: null,
+                        },
+                        created_at: null,
                     },
                 ],
                 metadata: { totalCount: 17 },
@@ -124,12 +208,25 @@ describe('McpsService', () => {
         expect(result).toEqual({
             mcps: [
                 {
-                    id: 'first-mcp/1.0.0',
+                    id: 'first-mcp',
                     name: 'first-mcp',
+                    title: 'First MCP Title',
                     version: '1.0.0',
                     description: 'First MCP',
-                    registryStatus: undefined,
-                    link: undefined,
+                    litellm: { status: null },
+                    source: {
+                        type: 'registry',
+                        id: 'first-mcp',
+                        status: 'active',
+                        url: null,
+                    },
+                    deployment: {
+                        type: 'self_deployed',
+                        id: null,
+                        status: null,
+                        healthy: null,
+                    },
+                    created_at: null,
                 },
             ],
             total: 17,

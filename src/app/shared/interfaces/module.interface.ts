@@ -108,6 +108,8 @@ export interface ModuleGeneralConfiguration {
     model_id?: ConfObject;
     // LLM
     llm?: LlmConfiguration;
+    // MCP
+    mcp_id?: ConfObject;
 }
 
 export interface ModuleHardwareConfiguration {

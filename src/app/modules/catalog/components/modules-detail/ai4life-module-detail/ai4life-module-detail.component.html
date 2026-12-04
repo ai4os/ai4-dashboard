@@ -73,47 +73,6 @@
             </div>
 
             <div class="info-container">
-                <!-- About -->
-                <div class="sidebar-section">
-                    <span class="sidebar-section__label">
-                        {{ 'CATALOG.DETAIL.ABOUT' | translate }}
-                    </span>
-
-                    <app-ui-card>
-                        <div class="badges-row">
-                            @if (module.license !== '') {
-                                <app-ui-chip
-                                    icon="license"
-                                    [text]="module.license"
-                                    [tooltip]="
-                                        'CATALOG.DETAIL.LICENSE' | translate
-                                    "
-                                    variant="primary-outline"
-                                    class="license-chip"
-                                    (click)="openLicenseVocab(module.license)"
-                                ></app-ui-chip>
-                            }
-
-                            <app-ui-chip
-                                icon="download"
-                                [text]="module.downloadCount"
-                                tooltip=" {{
-                                    'CATALOG.DETAIL.DOWNLOAD-COUNT' | translate
-                                }}"
-                                variant="primary-outline"
-                            ></app-ui-chip>
-
-                            @if (doiIsValid()) {
-                                <img
-                                    alt="DOI Badge"
-                                    class="badge-link"
-                                    src="{{ getDOIBadgeUrl(module.doi) }}"
-                                />
-                            }
-                        </div>
-                    </app-ui-card>
-                </div>
-
                 <!-- Date -->
                 @if (module.created) {
                     <div class="sidebar-section">

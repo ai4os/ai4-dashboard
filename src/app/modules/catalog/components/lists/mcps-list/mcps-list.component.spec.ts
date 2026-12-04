@@ -17,7 +17,21 @@ describe('McpsListComponent', () => {
                 name: 'platform-mcp',
                 title: 'Platform Title',
                 description: 'Platform MCP',
-                status: 'healthy',
+                version: null,
+                litellm: { status: 'healthy' },
+                source: {
+                    type: 'unknown',
+                    id: null,
+                    status: null,
+                    url: null,
+                },
+                deployment: {
+                    type: 'remote',
+                    id: null,
+                    status: null,
+                    healthy: null,
+                },
+                created_at: null,
             },
         ]).asReadonly(),
         selfDeployedMcps: signal([
@@ -26,7 +40,21 @@ describe('McpsListComponent', () => {
                 name: 'self-mcp',
                 title: 'Self Title',
                 description: 'Self-deployed MCP',
-                status: 'healthy',
+                version: null,
+                litellm: { status: null },
+                source: {
+                    type: 'registry',
+                    id: 'self-mcp',
+                    status: 'active',
+                    url: null,
+                },
+                deployment: {
+                    type: 'self_deployed',
+                    id: null,
+                    status: null,
+                    healthy: null,
+                },
+                created_at: null,
             },
         ]).asReadonly(),
         platformLoading: signal(false).asReadonly(),
@@ -71,7 +99,7 @@ describe('McpsListComponent', () => {
         component.onTabSelected('self-deployed');
 
         expect(component.pagedElements().map((mcp) => mcp.id)).toEqual([
-            'self-mcp',
+            'mcp-2',
         ]);
         expect(component.resultsFound()).toBe(40);
     });
@@ -94,7 +122,13 @@ describe('McpsListComponent', () => {
         component.filtersForm.controls.search.setValue('platform title');
         tick(250);
         expect(component.pagedElements().map((mcp) => mcp.id)).toEqual([
-            'platform-mcp',
+            'mcp-1',
+        ]);
+
+        component.filtersForm.controls.search.setValue('platform-mcp');
+        tick(250);
+        expect(component.pagedElements().map((mcp) => mcp.id)).toEqual([
+            'mcp-1',
         ]);
 
         component.filtersForm.controls.search.setValue('nothing');

@@ -187,9 +187,7 @@
             "CONTEXT": "Context",
             "LICENSE": "License",
             "STATUS": "Status",
-            "MCP-TYPE": "Type",
             "LINK-MODEL": "Link to model",
-            "LINK-MCP": "Link to MCP",
             "ABOUT": "About",
             "CATEGORIES": "Platform Categories",
             "LIBRARIES": "Libraries",
@@ -301,7 +299,11 @@
             "PLATFORM-WIDE-TAB": "Platform wide",
             "SELF-DEPLOYED-TAB": "Self-deployed",
             "SEARCH-MIN-LENGTH": "Search text must be at lest 3 characters",
-            "UNAVAILABLE": "This MCP is currently unavailable"
+            "UNAVAILABLE": "This MCP is currently unavailable",
+            "DEPLOYABLE": "Deployable",
+            "VERSION": "Version",
+            "LINK": "Link to MCP",
+            "TYPE": "Type"
         },
         "GRADIO": {
             "INIT-STATUS": "Initializing the environment ... This might take some time",
@@ -613,8 +615,15 @@
         "ACTIONS": "Actions",
         "TITLE": "Deployments",
         "DELETE": {
-            "TITLE": "Delete deployment permanently?",
-            "SUBTITLE-PREFIX": "The deployment ",
+            "TITLE": {
+                "DEPLOYMENT": "Delete deployment permanently?",
+                "BATCH": "Delete batch deployment permanently?",
+                "SNAPSHOT": "Delete snapshot permanently?",
+                "TRY-ME": "Delete try me deployment permanently?",
+                "INFERENCE": "Delete inference service permanently?",
+                "MCP": "Delete MCP permanently?"
+            },
+            "SUBTITLE-PREFIX": "The resource ",
             "SUBTITLE-SUFFIX": " will be deleted permanently. If it's a module, you can create a snapshot to save your progress."
         },
         "SNAPSHOT": {
@@ -627,7 +636,6 @@
                 "REGULAR": "Regular deployment",
                 "BATCH": "Batch deployment"
             },
-
             "DELETE": {
                 "TITLE": "Delete snapshot permanently?",
                 "SUBTITLE-PREFIX": "The snapshot ",
@@ -689,7 +697,7 @@
             "RESOURCES-ASSIGNED": "Resources",
             "ENDPOINTS": "Endpoints",
             "ENDPOINT-UNAVAILABLE": "This endpoint is currently unavailable",
-            "ALLOC-ERROR": "The platform cannot currently satisfy simultaneously all your requirements. Try relaxing them in order to facilitate deployment. This could mean not enforcing a particular datacenter, not enforcing a particular GPU model, lower your hardware requirements, etc.",
+            "ALLOC-ERROR": "The platform cannot currently satisfy simultaneously all your requirements. Try relaxing them in order to facilitate deployment. This could mean not enforcing a particular datacenter, not enforcing a particular GPU model, lowering your hardware requirements, etc.",
             "RESOURCES": {
                 "CPU_NUM": "Number of CPUs",
                 "GPU_NUM": "Number of GPUs",
@@ -763,6 +771,25 @@
                 "MEMORY_MB": "RAM",
                 "CPU_MHZ": "CPU frequency"
             }
+        }
+    },
+    "GENAI": {
+        "HEADER": "GenAI Assets",
+        "LLMS": "LLMs",
+        "MCPS": "MCPs",
+        "ID": "ID",
+        "NAME": "Name",
+        "MCP": "MCP name",
+        "CREATION-TIME": "Creation time (UTC)",
+        "ACTIONS": "Actions",
+        "NO-DATA": "Nothing deployed yet",
+
+        "MCP-DETAIL": {
+            "ID": "ID",
+            "TITLE": "Details",
+            "NAME": "MCP",
+            "DESCRIPTION": "Description",
+            "VERSION": "Version"
         }
     },
     "CHATBOT": {

@@ -136,7 +136,7 @@ export class LlmComponent implements OnInit {
         this.showLoader = false;
 
         if (result?.status === 'success') {
-            this.router.navigate(['/tasks/deployments']).then((navigated) => {
+            this.router.navigate(['/tasks/genai']).then((navigated) => {
                 if (navigated) {
                     this.snackbarService.openSuccess(
                         'Deployment created with ID ' + result.job_ID

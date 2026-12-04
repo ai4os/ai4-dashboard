@@ -104,8 +104,10 @@ export class McpsListComponent implements OnInit {
             const matchesSearch =
                 !search ||
                 mcp.id?.toLowerCase().includes(search) ||
+                mcp.name.toLowerCase().includes(search) ||
                 mcp.title?.toLowerCase().includes(search) ||
-                mcp.description?.toLowerCase().includes(search);
+                mcp.description?.toLowerCase().includes(search) ||
+                mcp.source.id?.toLowerCase().includes(search);
             return matchesSearch;
         });
     });

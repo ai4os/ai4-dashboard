@@ -27,28 +27,41 @@
         }"
     >
         <!-- Title -->
-        <app-ui-text-field
-            id="deployment-title"
-            formControlName="titleInput"
-            maxlength="45"
-            label="{{
-                'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-TITLE' | translate
-            }}"
-            [hint]="_showHelp ? _defaultFormValues.title.description : ''"
-        ></app-ui-text-field>
+        @if (_showFields.titleInput) {
+            <app-ui-text-field
+                id="deployment-title"
+                formControlName="titleInput"
+                maxlength="45"
+                label="{{
+                    'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-TITLE' | translate
+                }}"
+                [hint]="
+                    _showHelp
+                        ? (_defaultFormValues.title?.description ?? '')
+                        : ''
+                "
+            ></app-ui-text-field>
+        }
 
         <!-- Description -->
-        <app-ui-text-field
-            formControlName="descriptionInput"
-            placeholder="{{
-                'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-DESCRIPTION-PLACEHOLDER'
-                    | translate
-            }}"
-            label="{{
-                'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-DESCRIPTION' | translate
-            }}"
-            [hint]="_showHelp ? _defaultFormValues.desc?.description : ''"
-        ></app-ui-text-field>
+        @if (_showFields.descriptionInput) {
+            <app-ui-text-field
+                formControlName="descriptionInput"
+                placeholder="{{
+                    'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-DESCRIPTION-PLACEHOLDER'
+                        | translate
+                }}"
+                label="{{
+                    'CATALOG.CONF-FORMS.GENERAL.DEPLOYMENT-DESCRIPTION'
+                        | translate
+                }}"
+                [hint]="
+                    _showHelp
+                        ? (_defaultFormValues.desc?.description ?? '')
+                        : ''
+                "
+            ></app-ui-text-field>
+        }
 
         <!-- Service to run -->
         @if (_showFields.serviceToRunChip) {
