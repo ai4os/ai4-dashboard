@@ -1,0 +1,35 @@
+<div class="content">
+    <app-ui-banner variant="primary" decoration="deployments">
+        <h1>
+            {{ 'GENAI.HEADER' | translate }}
+        </h1>
+    </app-ui-banner>
+
+    <div class="tables-container">
+        <!-- LLMs -->
+        <app-deployments-table
+            [cardName]="'GENAI.LLMS' | translate"
+            [isLoading]="isLLMsTableLoading"
+            deploymentType="tool"
+            [dataset]="llmsDataset"
+            [detailRouteBase]="llmDetailRouteBase"
+            [columns]="llmColumns"
+            (deleteElement)="removeLlm($event)"
+        ></app-deployments-table>
+
+        <!-- MCPs -->
+        <app-deployments-table
+            [cardName]="'GENAI.MCPS' | translate"
+            [isLoading]="isMCPsTableLoading"
+            deploymentType="mcp"
+            [dataset]="mcpsDataset"
+            [detailRouteBase]="mcpDetailRouteBase"
+            [columns]="mcpColumns"
+            (deleteElement)="removeMcp($event)"
+            [showCardActions]="false"
+        ></app-deployments-table>
+
+        <!-- Agents -->
+        <!-- TODO: soon-->
+    </div>
+</div>

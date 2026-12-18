@@ -108,6 +108,8 @@ export interface ModuleGeneralConfiguration {
     model_id?: ConfObject;
     // LLM
     llm?: LlmConfiguration;
+    // MCP
+    mcp_id?: ConfObject;
 }
 
 export interface ModuleHardwareConfiguration {
@@ -239,7 +241,7 @@ export interface NvflareToolConfiguration {
 
 export interface TrainModuleRequest {
     general: {
-        title: string;
+        title?: string;
         desc?: string;
         co2?: boolean;
         docker_image?: string;
@@ -252,6 +254,8 @@ export interface TrainModuleRequest {
         cvat_password?: string;
         // ai4life
         model_id?: string;
+        // mcps
+        mcp_id?: string;
     };
     hardware?: {
         cpu_num: number;

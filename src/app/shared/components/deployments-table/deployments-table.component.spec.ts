@@ -43,6 +43,19 @@ describe('DeploymentsTableComponent', () => {
         expect(component).toBeTruthy();
     });
 
+    it.each([
+        ['module', 'DEPLOYMENTS.DELETE.TITLE.DEPLOYMENT'],
+        ['batch', 'DEPLOYMENTS.DELETE.TITLE.BATCH'],
+        ['snapshot', 'DEPLOYMENTS.DELETE.TITLE.SNAPSHOT'],
+        ['try-me', 'DEPLOYMENTS.DELETE.TITLE.TRY-ME'],
+        ['inference', 'DEPLOYMENTS.DELETE.TITLE.INFERENCE'],
+        ['mcp', 'DEPLOYMENTS.DELETE.TITLE.MCP'],
+    ])('uses the %s-specific delete title', (type, expectedTitle) => {
+        component.deploymentType = type;
+
+        expect(component.deleteConfirmationTitle).toBe(expectedTitle);
+    });
+
     // TODO: redo
     // it('should return correctly a deployments status of running', () => {
     //     // Check deployment runnning

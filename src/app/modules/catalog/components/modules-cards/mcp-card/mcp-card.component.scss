@@ -1,0 +1,139 @@
+:host {
+    display: flex;
+    height: 225px;
+    transition: transform 0.15s ease;
+}
+
+:host:not(:has(.ui-card--disabled)):hover {
+    transform: translateY(-2px);
+}
+
+:host:has(.ui-card--disabled):hover {
+    cursor: not-allowed !important;
+}
+
+::ng-deep .ui-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    height: -webkit-fill-available;
+    background:
+        radial-gradient(
+            ellipse 60% 80% at 8% 15%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse 55% 70% at 92% 90%,
+            rgba(var(--color-hero-shadow-rgb), 0.08) 0%,
+            transparent 58%
+        ),
+        linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)),
+        var(--gradient-primary);
+}
+
+.mcp-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+
+    app-ui-button {
+        flex-shrink: 0;
+    }
+}
+
+.mcp-card__heading {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 1em;
+    min-width: 0;
+}
+
+.mcp-card__logo,
+.mcp-card__icon {
+    flex-shrink: 0;
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    padding: 4px;
+    background-color: var(--color-surface-card);
+    border-radius: var(--radius-xs);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mcp-card__icon {
+    font-size: 22px;
+    color: var(--color-primary);
+}
+
+.mcp-card__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+    color: var(--color-text-primary);
+}
+
+.mcp-card__body {
+    flex: 1;
+    min-height: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}
+
+.mcp-card__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    ::ng-deep p {
+        margin: 0;
+    }
+}
+
+.mcp-card__footer {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    gap: var(--space-sm);
+    align-items: center;
+    justify-content: flex-end;
+
+    ::ng-deep app-ui-chip {
+        cursor: default;
+        text-transform: capitalize;
+
+        &.status-healthy {
+            color: var(--success-green);
+
+            mat-icon {
+                color: var(--success-green);
+            }
+        }
+
+        &.status-unhealthy {
+            color: var(--neon-red);
+
+            mat-icon {
+                color: var(--neon-red);
+            }
+        }
+    }
+}
+
+:host:has(.ui-card--disabled) :is(.mcp-card__title, .mcp-card__description) {
+    pointer-events: none;
+}

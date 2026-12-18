@@ -23,6 +23,7 @@ import {
     expectedSnapshotsDataset,
     expectedToolsDataset,
     mockedDeploymentService,
+    mockedTools,
 } from '@app/modules/deployments/services/deployments-service/deployments.service.mock';
 import { mockedMediaMatcher } from '@app/shared/mocks/media-matcher.mock';
 import { mockedSnackbarService } from '@app/shared/services/snackbar/snackbar-service.mock';
@@ -71,6 +72,28 @@ describe('DeploymentsListComponent', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
+
+    it('should exclude ai4os-llm deployments from the tools table', fakeAsync(() => {
+        const llmDeployment = {
+            ...mockedTools[0],
+            job_ID: 'llm-deployment',
+            tool_name: 'ai4os-llm',
+        };
+        jest.spyOn(mockedDeploymentService, 'getTools').mockReturnValue(
+            of([...mockedTools, llmDeployment])
+        );
+
+        component.getToolsList();
+        tick();
+
+        expect(component.toolsDataset.map((tool) => tool.uuid)).not.toContain(
+            'llm-deployment'
+        );
+        expect(component.toolsDataset).toHaveLength(mockedTools.length);
+
+        component.ngOnDestroy();
+        discardPeriodicTasks();
+    }));
 
     // TODO: redo
     // it('should get deployments list correctly', fakeAsync(() => {

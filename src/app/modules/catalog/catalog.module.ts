@@ -43,6 +43,8 @@ import { NvflareConfFormComponent } from './components/conf-forms/nvflare-conf-f
 import { OscarTrainComponent } from './components/train/oscar-train/oscar-train.component';
 import { ModuleTrainViewComponent } from './views/module-train-view/module-train-view.component';
 import { BatchTrainComponent } from './components/train/batch-train/batch-train.component';
+import { McpsListComponent } from './components/lists/mcps-list/mcps-list.component';
+import { McpCardComponent } from './components/modules-cards/mcp-card/mcp-card.component';
 
 @NgModule({
     imports: [
@@ -87,6 +89,8 @@ import { BatchTrainComponent } from './components/train/batch-train/batch-train.
         OscarTrainComponent,
         ModuleTrainViewComponent,
         BatchTrainComponent,
+        McpsListComponent,
+        McpCardComponent,
     ],
 })
 export class CatalogModule {}

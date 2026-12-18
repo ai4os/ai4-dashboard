@@ -123,6 +123,11 @@ export class SidenavComponent implements OnInit, AfterViewInit {
             url: '/catalog/llms',
             icon: 'forum',
         },
+        {
+            name: 'SIDENAV.MCPS',
+            url: '/catalog/mcps',
+            icon: 'hub',
+        },
     ];
 
     runtimeLinks: ProjectLink[] = [
@@ -154,6 +159,13 @@ export class SidenavComponent implements OnInit, AfterViewInit {
             name: 'SIDENAV.INFERENCE',
             url: '/tasks/inference',
             icon: 'emoji_objects',
+            isRestricted: true,
+            isDisabled: !this.isProjectMember,
+        },
+        {
+            name: 'SIDENAV.GENAI',
+            url: '/tasks/genai',
+            icon: 'smart_toy',
             isRestricted: true,
             isDisabled: !this.isProjectMember,
         },

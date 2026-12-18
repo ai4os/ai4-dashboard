@@ -1,0 +1,156 @@
+<div>
+    @if (isMobile()) {
+        <mat-toolbar class="mb-3">
+            <span>
+                {{ 'CATALOG.MCPS.TITLE' | translate }}
+                <mat-icon>model_training</mat-icon>
+            </span>
+        </mat-toolbar>
+    } @else {
+        <app-ui-banner variant="primary" decoration="mcps">
+            <h1>
+                {{ 'CATALOG.MCPS.TITLE' | translate }}
+            </h1>
+        </app-ui-banner>
+    }
+
+    <app-ui-tabs
+        [tabs]="tabs"
+        [activeTabId]="activeTab()"
+        (tabChange)="onTabSelected($event)"
+    ></app-ui-tabs>
+
+    <div class="tab-content-container">
+        <mat-toolbar class="filters" [class.mobile]="isMobile()">
+            <form
+                class="filters__form"
+                [formGroup]="filtersForm"
+                [class.filters__form--mobile]="isMobile()"
+            >
+                <app-ui-text-field
+                    class="filters__search"
+                    formControlName="search"
+                    prefixIcon="search"
+                    [clearable]="true"
+                    [placeholder]="
+                        'CATALOG.COMMON.SEARCH-PLACEHOLDER' | translate
+                    "
+                    [hint]="
+                        showMinSearchHint()
+                            ? ('CATALOG.MCPS.SEARCH-MIN-LENGTH' | translate)
+                            : ''
+                    "
+                ></app-ui-text-field>
+            </form>
+
+            @if (!isMobile()) {
+                <p class="filters__results">
+                    {{ resultsFound() }}
+                    {{ 'CATALOG.COMMON.NUM-RESULTS' | translate }}
+                </p>
+            }
+        </mat-toolbar>
+
+        @if (isMobile()) {
+            <p class="filters__results filters__results--mobile">
+                {{ resultsFound() }}
+                {{ 'CATALOG.COMMON.NUM-RESULTS' | translate }}
+            </p>
+        }
+
+        @if (isSelfTab()) {
+            @if (isSelfLoading()) {
+                <div class="catalog-loading-state">
+                    <app-ui-loader></app-ui-loader>
+                </div>
+            }
+
+            @if (selfError()) {
+                <div class="catalog-error-state" role="alert">
+                    <mat-icon>error_outline</mat-icon>
+                    <p>{{ 'CATALOG.COMMON.LOAD-ERROR' | translate }}</p>
+                    <app-ui-button
+                        variant="primary-outline"
+                        [text]="'GENERAL.RETRY' | translate"
+                        (click)="retrySelfDeployedLoad()"
+                    >
+                    </app-ui-button>
+                </div>
+            } @else if (pagedElements().length > 0) {
+                <div class="cards-container">
+                    @for (
+                        element of pagedElements();
+                        track element.id;
+                        let first = $first
+                    ) {
+                        <span class="m-2" [id]="first ? 'step1' : null">
+                            <app-mcp-card
+                                [mcp]="element"
+                                [type]="activeTab()"
+                            ></app-mcp-card>
+                        </span>
+                    }
+                </div>
+
+                <mat-paginator
+                    class="catalog-paginator"
+                    [length]="resultsFound()"
+                    [pageSize]="pageSize"
+                    [pageIndex]="currentPageIndex()"
+                    [hidePageSize]="true"
+                    [showFirstLastButtons]="true"
+                    (page)="onPageChange($event)"
+                ></mat-paginator>
+            } @else if (!isSelfLoading()) {
+                <div class="catalog-empty-state">
+                    <mat-icon>search_off</mat-icon>
+                    <p>{{ 'CATALOG.COMMON.NO-RESULTS' | translate }}</p>
+                </div>
+            }
+        } @else if (platformLoading()) {
+            <div class="catalog-loading-state" aria-live="polite">
+                <app-ui-loader></app-ui-loader>
+            </div>
+        } @else if (platformError()) {
+            <div class="catalog-error-state">
+                <mat-icon>error_outline</mat-icon>
+                <p>{{ 'CATALOG.COMMON.LOAD-ERROR' | translate }}</p>
+                <app-ui-button
+                    variant="primary-outline"
+                    [text]="'GENERAL.RETRY' | translate"
+                    (click)="retryPlatformLoad()"
+                ></app-ui-button>
+            </div>
+        } @else if (pagedElements().length > 0) {
+            <div class="cards-container">
+                @for (
+                    element of pagedElements();
+                    track element.id;
+                    let first = $first
+                ) {
+                    <span class="m-2" [id]="first ? 'step1' : null">
+                        <app-mcp-card
+                            [mcp]="element"
+                            [type]="activeTab()"
+                        ></app-mcp-card>
+                    </span>
+                }
+            </div>
+
+            <mat-paginator
+                class="catalog-paginator"
+                [length]="resultsFound()"
+                [pageSize]="pageSize"
+                [pageIndex]="currentPageIndex()"
+                [hidePageSize]="true"
+                [showFirstLastButtons]="true"
+                (page)="onPageChange($event)"
+            ></mat-paginator>
+        } @else {
+            <div class="catalog-empty-state">
+                <mat-icon>search_off</mat-icon>
+                <p>{{ 'CATALOG.COMMON.NO-RESULTS' | translate }}</p>
+            </div>
+        }
+    </div>
+</div>

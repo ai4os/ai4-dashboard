@@ -1,0 +1,90 @@
+<app-ui-card
+    [disabled]="isDisabled"
+    [accentColor]="'var(--color-primary)'"
+    [matTooltip]="tooltipText | translate"
+    [matTooltipDisabled]="!isDisabled"
+    matTooltipClass="ui-tooltip"
+    (keydown.enter)="loadMcp()"
+    (keydown.space)="loadMcp()"
+    (click)="loadMcp()"
+>
+    <header class="mcp-card__header">
+        <div class="mcp-card__heading">
+            @if (this.type === 'platform-wide') {
+                <img class="mcp-card__logo" [src]="logoSrc" alt="" />
+            } @else {
+                <mat-icon class="mcp-card__icon">hub</mat-icon>
+            }
+
+            <h3
+                class="mcp-card__title"
+                [appConditionalTooltip]="mcp.title || mcp.name"
+                tooltipClass="ui-tooltip"
+            >
+                {{ mcp.title || mcp.name }}
+            </h3>
+        </div>
+
+        @if (mcp.source.url) {
+            <app-ui-button
+                variant="icon"
+                icon="open_in_new"
+                [href]="mcp.source.url"
+                [tooltip]="'CATALOG.MCPS.LINK' | translate"
+            ></app-ui-button>
+        }
+    </header>
+
+    <div class="mcp-card__body">
+        @if ('description' in mcp && mcp.description) {
+            <markdown
+                class="mcp-card__description"
+                appConditionalTooltip
+                tooltipFromContent
+                tooltipClass="ui-tooltip"
+                [data]="mcp.description"
+                [disableSanitizer]="true"
+            ></markdown>
+        }
+    </div>
+
+    <footer class="mcp-card__footer">
+        @if (mcp.version) {
+            <app-ui-chip
+                variant="default-solid"
+                [text]="mcp.version"
+                [tooltip]="'CATALOG.MCPS.VERSION' | translate"
+            ></app-ui-chip>
+        }
+
+        @if (mcp.deployment.type) {
+            <app-ui-chip
+                variant="default-solid"
+                [icon]="deploymentTypeLogo"
+                [text]="
+                    mcp.deployment.type === 'self_deployed'
+                        ? ('CATALOG.MCPS.DEPLOYABLE' | translate)
+                        : mcp.deployment.type
+                "
+                [tooltip]="'CATALOG.MCPS.TYPE' | translate"
+            ></app-ui-chip>
+        }
+
+        @if (status && status !== 'healthy') {
+            <app-ui-chip
+                variant="default-solid"
+                [icon]="
+                    status === 'healthy'
+                        ? 'check_circle'
+                        : status === 'unhealthy'
+                          ? 'error'
+                          : 'help'
+                "
+                [text]="status"
+                [tooltip]="'CATALOG.DETAIL.STATUS' | translate"
+                [class.status-healthy]="status === 'healthy'"
+                [class.status-unhealthy]="status === 'unhealthy'"
+            ></app-ui-chip>
+        }
+    </footer>
+</app-ui-card>

@@ -77,6 +77,14 @@ export const routes: Routes = [
                                 (m) => m.BatchModule
                             ),
                     },
+                    {
+                        path: 'genai',
+                        canActivate: [AuthenticationGuard],
+                        loadChildren: () =>
+                            import('@modules/genai/genai.module').then(
+                                (m) => m.GenAiModule
+                            ),
+                    },
                 ],
             },
             {

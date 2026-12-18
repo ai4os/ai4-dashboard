@@ -70,7 +70,6 @@ export class FederatedSimulationConfFormComponent implements OnInit {
         // To retrieve HF token from store
         effect(() => {
             const storeToken = this.store.hfToken();
-            console.log(storeToken);
             const defaultToken =
                 (this._defaultFormValues?.hf_token?.value as string) ?? '';
 

@@ -1,0 +1,94 @@
+@if (isLoading) {
+    <div class="spinner-loading-overlay">
+        <app-ui-loader></app-ui-loader>
+    </div>
+} @else {
+    <!-- Header -->
+    <header class="header">
+        <div class="header__top-bar">
+            <xng-breadcrumb class="header__breadcrumb"></xng-breadcrumb>
+        </div>
+
+        <app-ui-banner variant="primary" decoration="none">
+            <div class="banner-layout">
+                <div class="banner-layout__header">
+                    <div class="banner-layout__info">
+                        <h1 class="banner-layout__title">
+                            {{ mcp?.title || mcp?.name || '-' }}
+                        </h1>
+                        @if (mcp?.litellm?.status) {
+                            <app-ui-chip
+                                [text]="mcp.litellm.status"
+                                [variant]="getStatusChipVariant()"
+                            ></app-ui-chip>
+                        }
+                    </div>
+                    <p class="banner-layout__subtitle">
+                        {{
+                            mcp?.created_at
+                                ? (mcp.created_at | date: 'd MMM y, HH:mm')
+                                : '-'
+                        }}
+                    </p>
+                </div>
+
+                <div class="banner-layout__id">
+                    <span class="banner-layout__id-label">{{
+                        'GENAI.MCP-DETAIL.ID' | translate
+                    }}</span>
+                    <span class="banner-layout__id-value">{{
+                        mcp?.id || '-'
+                    }}</span>
+                </div>
+            </div>
+        </app-ui-banner>
+    </header>
+
+    <!-- Tabs -->
+    <app-ui-tabs
+        [tabs]="tabs"
+        [activeTabId]="activeTabId"
+        (tabChange)="onTabChange($event)"
+    ></app-ui-tabs>
+
+    <!-- Overview tab -->
+    @if (activeTabId === 'overview') {
+        <section class="tab-content">
+            <div class="mcp-info-layout">
+                <div class="details-column">
+                    <span class="section-title">{{
+                        'GENAI.MCP-DETAIL.TITLE' | translate
+                    }}</span>
+                    <app-ui-card class="details-card">
+                        <div class="detail-item">
+                            <span class="detail-label">{{
+                                'GENAI.MCP-DETAIL.DESCRIPTION' | translate
+                            }}</span>
+                            <span class="detail-value italic">
+                                {{ mcp?.description ?? '-' }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">{{
+                                'GENAI.MCP-DETAIL.NAME' | translate
+                            }}</span>
+                            <span class="detail-value code-font">
+                                {{ mcp?.name || '-' }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">{{
+                                'GENAI.MCP-DETAIL.VERSION' | translate
+                            }}</span>
+                            <span class="detail-value code-font">
+                                {{ mcp?.version ?? '-' }}
+                            </span>
+                        </div>
+                    </app-ui-card>
+                </div>
+            </div>
+        </section>
+    }
+}

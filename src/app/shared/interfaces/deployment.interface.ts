@@ -108,3 +108,8 @@ export interface Snapshot {
     error_msg?: string;
     description?: string;
 }
+
+export interface ListCardItem {
+    label: string;
+    value: string;
+}

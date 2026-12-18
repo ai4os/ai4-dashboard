@@ -47,6 +47,16 @@ import {
     deploymentStatusColumn,
 } from './deployment-table-columns';
 
+const DELETE_TITLE_BY_TYPE: Record<string, string> = {
+    module: 'DEPLOYMENTS.DELETE.TITLE.DEPLOYMENT',
+    tool: 'DEPLOYMENTS.DELETE.TITLE.DEPLOYMENT',
+    batch: 'DEPLOYMENTS.DELETE.TITLE.BATCH',
+    snapshot: 'DEPLOYMENTS.DELETE.TITLE.SNAPSHOT',
+    'try-me': 'DEPLOYMENTS.DELETE.TITLE.TRY-ME',
+    inference: 'DEPLOYMENTS.DELETE.TITLE.INFERENCE',
+    mcp: 'DEPLOYMENTS.DELETE.TITLE.MCP',
+};
+
 @Component({
     selector: 'app-deployments-table',
     templateUrl: './deployments-table.component.html',
@@ -145,6 +155,13 @@ export class DeploymentsTableComponent {
         });
     }
 
+    get deleteConfirmationTitle(): string {
+        return (
+            DELETE_TITLE_BY_TYPE[this.deploymentType] ??
+            'DEPLOYMENTS.DELETE.TITLE.DEPLOYMENT'
+        );
+    }
+
     onSortChange(event: UiTableSortEvent<DeploymentTableRow>): void {
         this.sortState = event;
     }
@@ -173,7 +190,7 @@ export class DeploymentsTableComponent {
         this.confirmationDialog
             .open(ConfirmationDialogComponent, {
                 data: {
-                    title: 'DEPLOYMENTS.DELETE.TITLE',
+                    title: this.deleteConfirmationTitle,
                     subtitlePrefix: 'DEPLOYMENTS.DELETE.SUBTITLE-PREFIX',
                     subtitleHighlight: row.name,
                     subtitleSuffix: 'DEPLOYMENTS.DELETE.SUBTITLE-SUFFIX',

@@ -13,6 +13,7 @@ import { NvflareComponent } from '../../components/train/tool-train/nvflare/nvfl
 import { NomadTrainComponent } from '../../components/train/nomad-train/nomad-train.component';
 import { ArenaSimulationFedllmComponent } from '../../components/train/tool-train/arena-simulation-fedllm/arena-simulation-fedllm.component';
 import { ArenaFlServerLlmComponent } from '../../components/train/tool-train/arena-fl-server-llm/arena-fl-server-llm.component';
+import { McpComponent } from '../../components/train/tool-train/mcp/mcp.component';
 
 @Component({
     selector: 'app-tool-train',
@@ -27,6 +28,7 @@ import { ArenaFlServerLlmComponent } from '../../components/train/tool-train/are
         NomadTrainComponent,
         ArenaSimulationFedllmComponent,
         ArenaFlServerLlmComponent,
+        McpComponent,
     ],
 })
 export class ToolTrainComponent implements OnInit {
