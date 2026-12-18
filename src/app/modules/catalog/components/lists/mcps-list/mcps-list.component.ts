@@ -150,8 +150,6 @@ export class McpsListComponent implements OnInit {
 
         this.activeTab.set(tabId);
         this.pageIndex.set(0);
-
-        console.log(this.pagedElements());
     }
 
     onPageChange(event: PageEvent): void {
