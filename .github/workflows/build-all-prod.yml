@@ -19,6 +19,8 @@ jobs:
             webhook_url: https://webhooks.cloud.ai4eosc.eu/hooks/deploy-dashboard-kmd4eosc-prod
           - tenant: tutorials
             webhook_url: https://webhooks.cloud.ai4eosc.eu/hooks/deploy-dashboard-tutorials-prod
+          - tenant: genai4earth
+            webhook_url: https://webhooks.cloud.ai4eosc.eu/hooks/deploy-dashboard-genai4earth-prod
     uses: ./.github/workflows/_build-reusable.yml
     with:
       tenant: ${{ matrix.tenant }}
