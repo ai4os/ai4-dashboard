@@ -1,0 +1,26 @@
+{
+    "title": "GenAI4Earth - Dashboard",
+    "voName": "vo.genai4earth.eu",
+    "projectName": "GenAI4Earth",
+    "projectUrl": "https://genai4earth.earth-data.eu/",
+    "acknowledgments": "The GenAI4Earth dashboard is a service provided by CSIC, co-funded by ",
+    "analytics": {
+        "domain": "dashboard.earth-data.eu"
+    },
+    "footerLinks": [
+        { "name": "SIDENAV.STATUS", "url": "https://status.ai4eosc.eu" },
+        {
+            "name": "SIDENAV.PROJECT-PAGE",
+            "url": "https://genai4earth.earth-data.eu/"
+        },
+        { "name": "SIDENAV.DOCUMENTATION", "url": "https://docs.ai4os.eu/" },
+        {
+            "name": "SIDENAV.TERMS-OF-USE",
+            "url": "https://ai4eosc.eu/acceptable-use-policy/"
+        },
+        {
+            "name": "SIDENAV.PRIVACY-POLICY",
+            "url": "https://ai4eosc.eu/privacy-policy/"
+        }
+    ]
+}

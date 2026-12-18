@@ -1,0 +1,127 @@
+@import 'material';
+
+:root {
+    /** Styleguide: colors **/
+    --black: #000000;
+    --white: #ffffff;
+    --light-gray: #f7f6f7;
+    --border-gray: #e4e4e4;
+    --dark-gray: #999999;
+    --white-three: #f8f8f8;
+    --warm-grey: #7b7b7b;
+    --greyish-brown: #4a4a49;
+    --neon-red: #dc3545;
+    --success-green: #28a745;
+    --warning-orange: #ff5f15;
+    --good-value: #1d9e75;
+    --neutral-value: #ef9f27;
+    --bad-value: #e03355;
+
+    --primary: var(--color-primary);
+    --primary-text: #151515;
+    --accent: var(--color-accent);
+    --secondary: #258a23;
+    --accent-dark: var(--color-accent-dark);
+
+    /** Font-Weight Vars **/
+    --raleway-bold: 700;
+    --raleway-medium: 500;
+    --raleway-light: 300;
+
+    .mat-button,
+    .mat-button-focus-overlay,
+    .mat-icon-button {
+        background-color: transparent;
+        outline: none !important;
+        outline-style: none !important;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        cursor: pointer;
+        margin: 15px 0px 10px 0px;
+    }
+
+    .action-buttons__add-button {
+        font-weight: var(--raleway-medium);
+        font-size: 14px;
+        color: var(--neon-red);
+    }
+
+    .mat-mdc-snack-bar-container {
+        &.red-snackbar {
+            --mat-snackbar-container-color: var(--neon-red);
+            --mat-mdc-snack-bar-button-color: var(--white);
+            --mat-snackbar-supporting-text-color: var(--white);
+            white-space: pre-wrap;
+        }
+        &.primary-snackbar {
+            --mat-snackbar-container-color: var(--primary);
+            --mat-mdc-snack-bar-button-color: var(--white);
+            --mat-snackbar-supporting-text-color: var(--white);
+            white-space: pre-wrap;
+        }
+        &.success-snackbar {
+            --mat-snackbar-container-color: var(--success-green);
+            --mat-mdc-snack-bar-button-color: var(--white);
+            --mat-snackbar-supporting-text-color: var(--white);
+            white-space: pre-wrap;
+        }
+    }
+}
+
+$color-primary: #87bd43;
+$color-primary-light: #f0f7e8;
+$color-primary-dark: #2e6418;
+$color-primary-rgb: 0, 135, 146;
+
+$color-accent: #25aaec;
+$color-accent-light: #e2f5fd;
+$color-accent-dark: #0b5895;
+$color-accent-rgb: 37, 170, 236;
+$color-accent-dark-rgb: 11, 88, 149;
+
+$color-default: #8e8c8c;
+$color-default-light: #f7f6f6;
+$color-default-dark: #151515;
+
+$color-surface: #faf7f4;
+$color-surface-card: #ffffff;
+$color-border: rgba(0, 0, 0, 0.08);
+
+$color-hero-shadow-rgb: 30, 65, 16;
+
+$font-family-heading: 'Clash Display', 'Roboto', 'Helvetica Neue', sans-serif;
+$font-family-body: 'Clash Grotesk', 'Roboto', 'Helvetica Neue', sans-serif;
+
+$color-primary-scale: (
+    50: #f0f7e8,
+    100: #daebc6,
+    200: #c2dea1,
+    300: #aad07c,
+    400: #98c75f,
+    500: #87bd43,
+    600: #77ad3b,
+    700: #639a31,
+    800: #508629,
+    900: #2e6418,
+    950: #1e4110,
+);
+
+$color-accent-scale: (
+    50: #e2f5fd,
+    100: #b5e5f9,
+    200: #86d4f5,
+    300: #5ac3f0,
+    400: #3eb6ee,
+    500: #25aaec,
+    600: #219cdd,
+    700: #1b89ca,
+    800: #1778b6,
+    900: #0b5895,
+    950: #08375e,
+);
+
+@import '../exports/variables';

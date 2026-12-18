@@ -512,6 +512,96 @@
                                     "output": "/assets/"
                                 }
                             ]
+                        },
+                        "genai4earth-development": {
+                            "optimization": false,
+                            "extractLicenses": false,
+                            "sourceMap": true,
+                            "namedChunks": true,
+                            "outputHashing": "all",
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.dev.ts"
+                                }
+                            ],
+                            "scripts": [
+                                "node_modules/cookieconsent/build/cookieconsent.min.js",
+                                "node_modules/intro.js/intro.js"
+                            ],
+                            "styles": [
+                                "src/theme/genai4earth/variables.scss",
+                                "src/styles.scss",
+                                "node_modules/ol/ol.css",
+                                "node_modules/cookieconsent/build/cookieconsent.min.css",
+                                "node_modules/intro.js/introjs.css"
+                            ],
+                            "assets": [
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/images/genai4earth",
+                                    "output": "/assets/images/"
+                                },
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/i18n/",
+                                    "output": "/assets/i18n/"
+                                },
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/",
+                                    "output": "/assets/"
+                                }
+                            ]
+                        },
+                        "genai4earth-production": {
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "2.5mb",
+                                    "maximumError": "3mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "4kb",
+                                    "maximumError": "10kb"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.prod.ts"
+                                }
+                            ],
+                            "scripts": [
+                                "node_modules/cookieconsent/build/cookieconsent.min.js",
+                                "node_modules/intro.js/intro.js"
+                            ],
+                            "styles": [
+                                "src/theme/genai4earth/variables.scss",
+                                "src/styles.scss",
+                                "node_modules/ol/ol.css",
+                                "node_modules/cookieconsent/build/cookieconsent.min.css",
+                                "node_modules/intro.js/introjs.css"
+                            ],
+                            "assets": [
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/images/genai4earth",
+                                    "output": "/assets/images/"
+                                },
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/i18n/",
+                                    "output": "/assets/i18n/"
+                                },
+                                {
+                                    "glob": "**/*",
+                                    "input": "src/assets/",
+                                    "output": "/assets/"
+                                }
+                            ]
                         }
                     },
                     "defaultConfiguration": "ai4eosc-production"
@@ -551,6 +641,12 @@
                         },
                         "tutorials-production": {
                             "buildTarget": "ai4-dashboard:build:tutorials-production"
+                        },
+                        "genai4earth-production": {
+                            "buildTarget": "ai4-dashboard:build:genai4earth-production"
+                        },
+                        "genai4earth-development": {
+                            "buildTarget": "ai4-dashboard:build:genai4earth-development"
                         }
                     },
                     "defaultConfiguration": "ai4eosc-local"
